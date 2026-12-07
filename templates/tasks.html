@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <style>
+        :root { --work: #4a90e2; --study: #f5a623; --home: #7ed321; --fun: #bd10e0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; padding: 20px; }
+        
+        .page-wrapper { 
+            max-width: 600px; margin: auto; background: white; 
+            padding: 20px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+        }
+
+        /* התמונה למעלה */
+        .image-top { 
+            background-image: url('/static/images/{{ theme }}2.jpg.png'); 
+            background-size: cover; background-position: center; 
+            border-radius: 15px; height: 300px; width: 100%; margin-bottom: 20px;
+        }
+
+        /* אזור המשימות */
+        .content-area { padding: 10px; }
+        .progress-bar { height: 10px; background: var(--{{ theme }}); width: {{ progress }}%; border-radius: 5px; transition: 0.5s; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        td { padding: 10px; border-bottom: 1px solid #eee; }
+        input[type="text"], input[type="date"] { padding: 10px; border: 1px solid #ddd; border-radius: 8px; width: 100%; box-sizing: border-box; margin-bottom: 10px; }
+        button { padding: 10px; width: 100%; background: var(--{{ theme }}); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- התמונה -->
+        <div class="image-top"></div>
+
+        <!-- התוכן -->
+        <div class="content-area">
+            <h1>{{ category }}</h1>
+            <div style="background:#eee; height:10px; border-radius:5px;"><div class="progress-bar"></div></div>
+            
+            <form action="/add/{{ category }}" method="POST" style="margin-top:20px;">
+                <input type="text" name="task" placeholder="שם המשימה" required>
+                <input type="date" name="date" required>
+                <button type="submit">הוסף</button>
+            </form>
+
+            <table>
+                {% for task in tasks %}
+                <tr>
+                    <td><input type="checkbox" onchange="window.location='/toggle/{{ category }}/{{ loop.index0 }}'" {% if task.done %}checked{% endif %}></td>
+                    <td class="{% if task.done %}done{% endif %}">{{ task.name }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            <br><a href="/">← חזרה לתפריט</a>
+        </div>
+    </div>
+</body>
+</html>

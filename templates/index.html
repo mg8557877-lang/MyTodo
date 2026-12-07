@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>הלו"ז שלי</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; display: flex; justify-content: center; padding: 50px; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 400px; }
+        h1 { color: #333; text-align: center; }
+        input, select, button { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { background: #5c67f2; color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background: #4a54e1; }
+        ul { list-style: none; padding: 0; }
+        li { background: #fff; border-bottom: 1px solid #eee; padding: 10px; display: flex; justify-content: space-between; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>המשימות שלי</h1>
+        <form action="/add" method="POST">
+            <input type="text" name="task" placeholder="מה יש לעשות?" required>
+            <select name="category">
+                <option value="עבודה">💼 עבודה</option>
+                <option value="לימודים">🎓 לימודים</option>
+                <option value="בית">🏠 בית</option>
+                <option value="פנאי">🎨 פנאי</option>
+            </select>
+            <button type="submit">הוסף למשימות</button>
+        </form>
+        <ul>
+           <ul>
+            {% for task in tasks %}
+                <li>{{ task.name }} <span>({{ task.category }})</span></li>
+            {% endfor %}
+        </ul>
+        </ul>
+    </div>
+</body>
+</html>

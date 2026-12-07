@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; margin: 0; }
+        h1 { text-align: center; padding: 20px; color: #333; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px; max-width: 800px; margin: auto; }
+        .card { 
+            height: 200px; border-radius: 20px; color: white; display: flex; 
+            align-items: center; justify-content: center; font-size: 1.8em; 
+            font-weight: bold; cursor: pointer; transition: 0.3s;
+            background-size: cover; background-position: center;
+        }
+        .card:hover { transform: scale(1.03); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body>
+    <h1>במה נתמקד היום?</h1>
+    <div class="grid">
+        <div class="card" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('static/images/work.jpg.png')" onclick="window.location='/category/עבודה'">עבודה</div>
+        <div class="card" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('static/images/study.jpg.png')" onclick="window.location='/category/לימודים'">לימודים</div>
+        <div class="card" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('static/images/home.jpg.png')" onclick="window.location='/category/בית'">בית</div>
+        <div class="card" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('static/images/fun.jpg.png')" onclick="window.location='/category/פנאי'">פנאי</div>
+    </div>
+</body>
+</html>
